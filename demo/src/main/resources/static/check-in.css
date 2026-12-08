@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: #17253c;
+  background: #ecf3f5;
+  --quiet: #536478;
+  --line: #d9e4ea;
+  --teal: #11645a;
+  --mint: #e3f5ee;
+  --indigo: #4147a1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 4vw, 2rem);
+}
+
+.check-in {
+  width: min(100%, 51rem);
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-top: 0.3rem solid var(--teal);
+  border-radius: 1.3rem;
+  background: #fff;
+  box-shadow: 0 18px 44px #263a5420;
+}
+
+.check-in-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.3rem;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.2; }
+.check-in-header p { margin-top: 0.6rem; color: var(--quiet); }
+
+.current-date {
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #eff5f7;
+  color: #3f556c;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.day-scroller {
+  overflow: auto hidden;
+  padding: 0.25rem 0.25rem 0.65rem;
+  margin-inline: -0.25rem;
+  scrollbar-color: #a5b9ca transparent;
+  scrollbar-width: thin;
+}
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(4.5rem, 1fr));
+  gap: clamp(0.4rem, 1.2vw, 0.65rem);
+  min-width: min-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-card {
+  width: 100%;
+  min-height: 6.8rem;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #f2f6f8;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.day-date { font-weight: 700; }
+.day-status { font-size: 0.8rem; }
+
+.day-icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-block: 0.15rem;
+  border-radius: 50%;
+  background: #dfe8ed;
+  font-family: system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.day-card.signed { background: var(--mint); color: var(--teal); border-color: #c3e5d7; }
+.signed .day-icon { background: #c7e9db; }
+.day-card.made-up { background: #eef0ff; color: var(--indigo); border-color: #d6dbf9; }
+.made-up .day-icon { background: #dfe3fc; }
+.day-card.can-make-up { background: #fff; color: var(--indigo); border-style: dashed; border-color: #898fc8; }
+.can-make-up .day-icon { background: #eef0ff; }
+.day-card.can-make-up:hover { background: #f1f1ff; }
+.day-card.today { border: 2px solid var(--teal); }
+.day-card.can-sign { background: var(--teal); color: #fff; }
+.can-sign .day-icon { background: #ffffff30; }
+
+.swipe-hint { display: none; margin-bottom: 0.45rem; font-size: 0.8rem; color: var(--quiet); }
+
+.check-in-actions {
+  min-height: 4.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.message { flex: 1 1 auto; min-width: 0; color: var(--quiet); font-size: 0.9rem; }
+.message:empty { position: absolute; }
+.message.is-error { color: #a13139; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary-button, .secondary-button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.primary-button { background: var(--teal); color: #fff; }
+.primary-button:hover:not(:disabled) { background: #0b5048; }
+.primary-button:disabled { background: #e3eced; color: #4e6370; cursor: default; }
+.secondary-button { background: #fff; border-color: #b7c7d3; color: #354d61; }
+.secondary-button:hover { background: #eff5f7; }
+
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+dialog {
+  width: min(23rem, calc(100% - 1.5rem));
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: inherit;
+}
+
+dialog::backdrop { background: #13263a77; }
+dialog p { margin-top: 0.6rem; color: var(--quiet); }
+.dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
+
+@media (max-width: 39rem) {
+  .swipe-hint { display: block; }
+}
+
+@media (max-width: 32rem) {
+  .check-in-actions .message { flex-basis: 100%; }
+  .check-in-actions button { flex: 1 1 auto; }
+}

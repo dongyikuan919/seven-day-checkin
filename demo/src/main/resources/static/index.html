@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>每日签到</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="check-in.css">
+  <script src="check-in.js" defer></script>
+</head>
+<body>
+  <main class="check-in" aria-labelledby="page-title">
+    <header class="check-in-header">
+      <div>
+        <h1 id="page-title">每日签到</h1>
+        <p>今天签到，过去 3 天可以补签。</p>
+      </div>
+      <time class="current-date" id="current-date" hidden></time>
+    </header>
+
+    <p class="swipe-hint" id="swipe-hint" hidden>左右滑动查看七天</p>
+    <div class="day-scroller" id="day-scroller" role="region" aria-label="七天签到情况" tabindex="0" hidden>
+      <ol class="day-list" id="day-list" role="list"></ol>
+    </div>
+
+    <div class="check-in-actions">
+      <p id="message" class="message" role="status" aria-live="polite">正在加载签到记录…</p>
+      <button id="sign-button" class="primary-button" type="button" hidden>立即签到</button>
+      <button id="retry-button" class="secondary-button" type="button" hidden>重新加载</button>
+    </div>
+  </main>
+
+  <dialog id="make-up-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-date">
+    <form method="dialog">
+      <h2 id="dialog-title">确认补签</h2>
+      <p id="dialog-date"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="secondary-button" autofocus>取消</button>
+        <button type="submit" value="confirm" class="primary-button">确认补签</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
