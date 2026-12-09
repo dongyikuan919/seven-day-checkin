@@ -1,18 +1,24 @@
-# 七天签到
+# 七天签到 · Seven Day Check-in
 
-面向 Spring Boot 2.7 和 JDK 8 的签到 Starter，附一个可直接运行的示例页面。
+给现有 **JDK 8 / Spring Boot 2.7** 应用加上签到和补签。Starter 复用应用的登录态和 JDBC 数据源，附一个可直接运行的示例页面。
 
-签到窗口始终是按业务时区计算的七个自然日：过去三天、今天、未来三天。今天可以签到，过去三天缺签时可以补签，未来日期只展示状态。同一天重复提交会返回现有签到结果。滚出窗口的记录继续保留。
+[下载 Demo JAR][demo-jar] · [下载 Starter JAR][starter-jar] · [接入应用](#接入应用) · [English quick start](docs/quickstart.en.md)
+
+![七天签到示例。过去三天的卡片显示已补签或可补签，居中的今天显示已签到，未来三天显示未开始。](docs/images/seven-day-checkin.png)
+
+- **七天窗口**以业务时区的今天为中心。当天可签到，过去三天缺签可补，未来三天展示「未开始」。
+- **按用户去重**，同一天重复提交会返回现有签到结果。窗口滚动时历史记录继续保留。
+- **示例无需另装数据库**，自带内存 H2。桌面展示七张日期卡片，手机可左右滑动。
 
 ## 体验示例
 
-从 [GitHub Release][release] 下载 `seven-day-checkin-demo-0.1.0.jar`，运行后访问 [本机示例页](http://127.0.0.1:8080/)。
+下载 [Demo JAR][demo-jar]，运行后访问 [本机示例页](http://127.0.0.1:8080/)。
 
 ```bash
 java -jar seven-day-checkin-demo-0.1.0.jar
 ```
 
-示例使用固定演示账号和内存 H2，默认仅监听本机。重启示例会清空演示数据。页面在桌面展示七张日期卡片，窄屏可以左右滑动。
+示例使用固定演示账号，默认仅监听本机，重启时清空演示数据。
 
 从源码构建和运行：
 
@@ -23,7 +29,7 @@ java -jar demo/target/seven-day-checkin-demo-0.1.0.jar
 
 ## 接入应用
 
-1. 从 [GitHub Release][release] 下载 Starter JAR，并安装到本地 Maven 仓库。团队项目也可以将该 JAR 和内嵌的 POM 发布到已有的 Maven 仓库。
+1. 下载 [Starter JAR][starter-jar]，并安装到本地 Maven 仓库。团队项目也可以将该 JAR 和内嵌的 POM 发布到已有的 Maven 仓库。
 
    ```bash
    mvn org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file \
@@ -75,6 +81,12 @@ seven-day-checkin:
 
 首版以 JDK 8、Spring Boot 2.7.18 和 Spring MVC 为基线。Spring Boot 2.x 已结束上游开源维护。[Spring Boot 2.7.18 发布说明](https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/)
 
+## 反馈
+
+遇到接入问题，欢迎在 [GitHub Issues][issues] 提供 Spring Boot 版本、数据库类型和最小复现。
+
 本项目采用 [MIT 许可证](LICENSE)。
 
-[release]: https://github.com/dongyikuan919/seven-day-checkin/releases/tag/v0.1.0
+[demo-jar]: https://github.com/dongyikuan919/seven-day-checkin/releases/download/v0.1.0/seven-day-checkin-demo-0.1.0.jar
+[starter-jar]: https://github.com/dongyikuan919/seven-day-checkin/releases/download/v0.1.0/seven-day-checkin-spring-boot-starter-0.1.0.jar
+[issues]: https://github.com/dongyikuan919/seven-day-checkin/issues
